@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071326">
+  <title>New Year Magic 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" id="brand">✦ NEW YEAR MAGIC</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+    <nav id="nav">
+      <a href="#home">Главная</a><a href="#countdown">Таймер</a><a href="#tree">Ёлка</a>
+      <a href="#games">Игры</a><a href="#gallery">Галерея</a><a href="#wishes">Пожелания</a>
+    </nav>
+    <button id="themeBtn" class="icon-btn" title="Сменить тему">☀️</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-badge">✧ ПРАЗДНИК УЖЕ БЛИЗКО ✧</div>
+      <div class="hero-lights">● ─ ● ─ ● ─ ● ─ ● ─ ● ─ ●</div>
+      <p class="eyebrow">ДОБРО ПОЖАЛОВАТЬ В ЗИМНЮЮ СКАЗКУ</p>
+      <h1>С Новым <span>2027</span><br>годом!</h1>
+      <p class="hero-copy">Пусть каждый день будет наполнен теплом, радостью и маленькими чудесами.</p>
+      <div class="hero-actions"><a class="btn primary" href="#countdown">Начать волшебство ✨</a><button class="btn ghost" id="fireworkBtn">Запустить салют 🎆</button></div>
+      <div class="hero-decor">❄️ <span>🎄</span> ❄️</div>
+      <div class="scroll-hint">ЛИСТАЙ ВНИЗ <span>↓</span></div>
+    </section>
+
+    <section class="section" id="countdown">
+      <div class="section-kicker">ОСТАЛОСЬ СОВСЕМ НЕМНОГО</div>
+      <h2>⏳ До Нового года</h2>
+      <p class="muted">Встречаем 2027 год вместе!</p>
+      <div class="countdown">
+        <div class="time-card"><strong id="days">00</strong><span>дней</span></div>
+        <div class="time-card"><strong id="hours">00</strong><span>часов</span></div>
+        <div class="time-card"><strong id="minutes">00</strong><span>минут</span></div>
+        <div class="time-card"><strong id="seconds">00</strong><span>секунд</span></div>
+      </div>
+      <div class="live-clock">Сейчас: <span id="clock">--:--:--</span></div>
+      <p id="timerMessage" class="gold-text">Пусть ожидание будет волшебным ✨</p>
+    </section>
+
+    <section class="section split-section" id="tree">
+      <div>
+        <div class="section-kicker">СОЗДАЙ СВОЁ ЧУДО</div>
+        <h2>🎄 Наряди ёлку</h2>
+        <p class="muted">Добавляй игрушки, меняй их цвет и создай свою праздничную ёлочку.</p>
+        <div class="control-row">
+          <label for="ornamentColor">Цвет игрушек</label>
+          <input type="color" id="ornamentColor" value="#f3c969">
+        </div>
+        <div class="button-row">
+          <button class="btn primary" id="addOrnament">Добавить шарик</button>
+          <button class="btn ghost" id="clearTree">Убрать украшения</button>
+        </div>
+        <p class="tiny muted">Подсказка: нажимай на ёлку, чтобы добавить украшение в случайное место.</p>
+      </div>
+      <div class="tree-stage" id="treeStage">
+        <div class="tree-star">★</div>
+        <div class="tree-shape">🎄</div>
+        <div id="ornaments"></div>
+        <div class="tree-base"></div>
+      </div>
+    </section>
+
+    <section class="section" id="winter">
+      <div class="section-kicker">ПОГРУЗИСЬ В АТМОСФЕРУ</div>
+      <h2>❄️ Зимняя сказка</h2>
+      <p class="muted">Снег уже падает. Включи мелодию и наслаждайся моментом.</p>
+      <div class="winter-scene">
+        <div class="moon">☾</div><div class="scene-stars">✦　·　✧　　✦　·　✧</div>
+        <div class="scene-house">🏠</div><div class="scene-trees">🌲　🌲　🌲　🌲</div>
+        <div class="scene-snow">❄　❄　❄　❄　❄　❄　❄</div>
+        <div class="santa" id="santa">🛷🎅</div>
+      </div>
+      <div class="button-row centered">
+        <button class="btn primary" id="musicBtn">▶ Включить мелодию</button>
+        <button class="btn ghost" id="santaBtn">Позвать Деда Мороза 🎅</button>
+      </div>
+      <p class="tiny muted">Музыка создаётся браузером; для запуска нажми кнопку.</p>
+    </section>
+
+    <section class="section" id="gift">
+      <div class="section-kicker">МАЛЕНЬКОЕ ЧУДО ДЛЯ ТЕБЯ</div>
+      <h2>🎁 Открой подарок</h2>
+      <p class="muted">Внутри спрятано доброе пожелание.</p>
+      <button class="big-gift" id="giftBox" aria-label="Открыть подарок">🎁</button>
+      <div class="surprise hidden" id="surprise"><div class="surprise-icon">✨</div><h3>С Новым 2027 годом!</h3><p id="giftWish">Пусть сбудется то, о чём ты давно мечтаешь!</p><button class="btn ghost" id="anotherWish">Ещё пожелание</button></div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="section-kicker">ВРЕМЯ ИГРАТЬ</div><h2>🎯 Новогодние развлечения</h2>
+      <div class="feature-grid">
+        <article class="glass game-card"><div class="feature-icon">🎡</div><h3>Колесо удачи</h3><p class="muted">Узнай своё праздничное предсказание.</p><button class="btn primary" id="spinBtn">Крутить колесо</button><div class="result" id="spinResult">Твоё пожелание появится здесь.</div></article>
+        <article class="glass game-card"><div class="feature-icon">❄️</div><h3>Поймай снежинку</h3><p class="muted">Нажми на снежинки, пока они не исчезли.</p><button class="btn primary" id="startCatch">Начать игру</button><div class="score">Счёт: <strong id="score">0</strong></div><div id="catchArea" class="catch-area"></div></article>
+        <article class="glass game-card"><div class="feature-icon">🎀</div><h3>Секретная коробка</h3><p class="muted">Открой одну из трёх коробок.</p><div class="boxes"><button class="box-choice">🎁</button><button class="box-choice">🎁</button><button class="box-choice">🎁</button></div><div class="result" id="boxResult">Выбери коробку!</div></article>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-kicker">КРАСОТА ЗИМЫ</div><h2>📸 Новогодняя галерея</h2>
+      <p class="muted">Небольшая подборка зимних картинок.</p>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=700&q=80" alt="Зимний пейзаж" onerror="this.style.display='none'">
+        <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=700&q=80" alt="Новогодняя ёлка">
+        <img src="https://images.unsplash.com/photo-1418985991508-e47386d96a71?auto=format&fit=crop&w=700&q=80" alt="Заснеженный лес">
+        <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=700&q=80" alt="Праздничные огни">
+      </div>
+      <p class="tiny muted">Изображения загружаются из интернета.</p>
+    </section>
+
+    <section class="section" id="wishes">
+      <div class="section-kicker">ПОДАРИ ТЕПЛО ДРУГИМ</div><h2>💌 Стена пожеланий</h2>
+      <p class="muted">Напиши своё поздравление — оно появится на этой странице.</p>
+      <div class="wish-form glass">
+        <input id="wishName" maxlength="28" placeholder="Твоё имя">
+        <textarea id="wishText" maxlength="180" placeholder="Напиши новогоднее пожелание..."></textarea>
+        <button class="btn primary" id="addWish">Добавить пожелание</button>
+      </div>
+      <div id="wishWall" class="wish-wall"><article class="wish-note">✨ Пусть в каждом доме будут счастье, уют и любовь!</article></div>
+      <div class="button-row centered"><button class="btn ghost" id="shareBtn">Поделиться сайтом ↗</button><button class="btn ghost" id="copyLink">Скопировать адрес</button></div>
+    </section>
+
+    <section class="section postcard">
+      <div class="postcard-card">
+        <div class="postcard-icon">🎄</div><div class="section-kicker">САМЫЕ ТЁПЛЫЕ СЛОВА</div>
+        <h2>Счастливого Нового года!</h2>
+        <p>Оставь всё плохое в прошлом. Впереди новый год, новые мечты, новые возможности и новые победы. Пусть рядом будут дорогие люди, а в сердце живёт надежда!</p>
+        <div class="gold-line"></div><strong class="gold-text">С любовью и волшебством ✨</strong>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-logo">✦ NEW YEAR MAGIC 2027 ✦</div><p>Сделано с ❤️ и новогодним настроением</p><p class="tiny">Нажми на логотип 5 раз — возможно, найдёшь секрет 😉</p></footer>
+
+  <div class="secret-modal hidden" id="secretModal"><div class="secret-card"><button class="modal-close" id="closeSecret">×</button><div class="feature-icon">👑</div><h2>Секретная комната!</h2><p>Ты нашёл тайное новогоднее место. Пусть удача будет на твоей стороне весь год!</p><div class="secret-gifts">🎁 ✨ 🎁 ✨ 🎁</div></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
